@@ -1,1 +1,156 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>824 · 连接测试</title><style>body{margin:0;background:#090909;color:white;display:grid;place-items:center;min-height:100vh;min-height:100svh;text-align:center;font:18px system-ui}h1{color:#e4be74;font-size:clamp(64px,12vw,88px);margin:0}</style><main><h1>824</h1><p>静态页面已成功加载</p></main></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PROJECT 824 · Mamba Mentality</title>
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Ethan 的科比影像档案。沿着生涯时间轴回到球场，重温告别战的最后 105 秒。">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PROJECT 824 · Mamba Mentality">
+<meta property="og:description" content="科比·布莱恩特的二十年湖人生涯。一座由 Ethan 制作的私人影像馆。">
+<meta property="og:url" content="https://lienqi007.github.io/project-824/">
+<meta property="og:image" content="https://lienqi007.github.io/project-824/assets/share-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mamba Mentality · 罚球线前的科比，2005 年，Sgt. Joseph A. Lee 摄">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lienqi007.github.io/project-824/assets/share-cover.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/anton.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/free.webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script src="career.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home" aria-label="Project 824">
+    <svg viewBox="0 0 42 48" fill="currentColor" aria-hidden="true">
+      <path d="m0 3 6-3 14 5v7L0 4zm42 0-6-3-14 5v7l20-8zM1 7l18 7-7 4-9-5zm40 0-18 7 7 4 9-5zM20 16l-6 4 4 24 2 4zm2 0 6 4-4 24-2 4z"/>
+    </svg>
+    <span>PROJECT <b>824</b></span>
+  </a>
+  <nav id="nav" aria-label="章节">
+    <a class="active" href="#home" data-en="Overview">首页</a>
+    <a href="#career" data-en="Timeline">生涯时间轴</a>
+    <a href="#final" data-en="Final game">最后一战</a>
+    <a href="#gallery" data-en="Gallery">影像档案</a>
+    <a href="#why">Why 824</a>
+  </nav>
+  <div class="tools">
+    <div class="musicTools">
+      <button id="sound" aria-expanded="false" aria-controls="musicPanel" aria-label="音乐播放器">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="audioText">See You Again</span>
+      </button>
+      <button id="quick" class="playBtn" aria-label="播放音乐"></button>
+    </div>
+    <button id="language" aria-label="Switch to English"><span>中</span> <i>/</i> <span>EN</span></button>
+    <button id="menu" aria-label="菜单" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+<aside id="musicPanel" hidden aria-label="音乐播放器">
+  <div class="musicHead"><strong data-en="Music">音乐播放器</strong><button id="dismissMusic" class="close" aria-label="关闭面板"></button></div>
+  <div class="now"><img src="assets/court.webp" width="72" height="72" alt=""><div><b id="trackName"></b><small id="artist"></small></div></div>
+  <audio id="song" preload="metadata" src="assets/again.mp3" loop></audio>
+  <input type="range" id="seek" min="0" max="230" step=".1" value="0" aria-label="播放进度">
+  <div class="times"><span id="elapsed">0:00</span><span id="duration">3:49</span></div>
+  <div class="transport">
+    <button id="previous" class="skip" aria-label="上一首"></button>
+    <button id="playSong" class="playBtn" aria-label="播放"></button>
+    <button id="following" class="skip" aria-label="下一首"></button>
+    <button id="repeatSong" aria-label="单曲循环" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M19 7H7a4 4 0 0 0-4 4v2m14-9 3 3-3 3M5 17h12a4 4 0 0 0 4-4v-2M7 20l-3-3 3-3"/></svg></button>
+  </div>
+  <label class="gain"><span data-en="Volume">音量</span><input id="volume" type="range" min="0" max="1" step=".01" value=".55"></label>
+  <div id="songs"></div>
+  <div class="musicFoot"><button id="pickSong" data-en="Add local music">添加本地音乐</button><button id="stopMusic" data-en="Turn music off">关闭音乐</button></div>
+  <input id="files" type="file" hidden multiple accept="audio/*,video/mp4,.mp3,.mp4,.m4a">
+  <small id="musicNote" role="status"></small>
+</aside>
+<main>
+  <section class="hero" id="home">
+    <div class="portrait" data-frame="0"><img width="2020" height="3016" alt="科比身穿湖人 8 号球衣站在罚球线前" src="assets/free.webp" fetchpriority="high"></div>
+    <div id="flecks" aria-hidden="true"></div>
+    <div class="intro">
+      <p class="identity"><span>KOBE BRYANT</span><i></i>1978 — 2020</p>
+      <h1 lang="en" aria-label="Mamba Mentality"><span>MAMBA</span> <span>MENTALITY</span></h1>
+      <div class="signature" role="img" aria-label="Kobe Bryant 签名"></div>
+    </div>
+    <div class="heroBar">
+      <a class="explore" href="#career"><span class="mouse" aria-hidden="true"></span><span data-en="Explore">向下探索</span></a>
+      <div class="slides">
+        <div class="counter"><b id="count" aria-live="polite">01</b><span class="rail"><i></i></span><span>03</span></div>
+        <button class="circle prev" id="prevFrame" aria-label="上一张照片"></button>
+        <button class="circle next" id="nextFrame" aria-label="下一张照片"></button>
+      </div>
+    </div>
+  </section>
+  <section id="career" class="chapter">
+    <div class="sectionTop"><div><p class="overline">LOS ANGELES LAKERS &nbsp; / &nbsp; 1996 — 2016</p>
+      <h2 data-en="Career timeline">生涯时间轴</h2></div>
+      <div class="pair"><button class="circle prev" id="prevYear" aria-label="上一个年份"></button><button class="circle next" id="nextYear" aria-label="下一个年份"></button></div>
+    </div>
+    <div class="yearTrack" role="tablist" aria-label="生涯年份"></div>
+    <article class="moment" id="moment" role="tabpanel">
+      <figure><button id="viewMoment" class="enlarge"><img id="momentImg" src="assets/dunk.webp" loading="lazy" alt=""></button><figcaption id="momentCredit"></figcaption></figure>
+      <div class="momentText" aria-live="polite" aria-atomic="true">
+        <p id="year"></p><h3 id="event"></h3><p id="story"></p>
+        <div class="links"><a class="textLink" id="record" rel="noopener noreferrer" target="_blank" data-en="Game archive">生涯资料</a><a class="textLink" id="toFinal" href="#final" hidden data-en="Replay the finish">重温最后一战</a></div>
+      </div>
+    </article>
+    <dl class="stats">
+      <div><dt data-en="NBA titles">NBA 总冠军</dt><dd>5</dd></div>
+      <div><dt data-en="All-Star selections">入选全明星</dt><dd>18</dd></div>
+      <div><dt data-en="Single-game high">单场最高得分</dt><dd>81</dd></div>
+      <div><dt data-en="Regular season points">常规赛总得分</dt><dd>33,643</dd></div>
+    </dl>
+  </section>
+  <section id="final" class="chapter">
+    <div class="finalTitle"><p class="overline">LOS ANGELES &nbsp; / &nbsp; 2016.04.13</p>
+      <h2 data-en="The last &lt;em&gt;105 seconds.&lt;/em&gt;">最后的 <em>105 秒</em></h2>
+      <p class="copy" data-en="Down eight with 1:48 to go. Three seconds later, Kobe drives to the rim. Follow the next six scoring plays against Utah.">还剩 1 分 48 秒，湖人落后爵士 8 分。三秒后，科比冲向篮筐。跟着记分牌，再看一遍最后六次得分。</p>
+      <a class="textLink" rel="noopener noreferrer" target="_blank" href="https://www.nba.com/game/uta-vs-lal-0021501228/play-by-play" data-en="NBA play-by-play">NBA 逐回合记录</a>
+    </div>
+    <div class="board">
+      <div class="scores">
+        <div><span data-en="Lakers">湖人</span><b id="score">88</b></div>
+        <div><span data-en="4TH">第四节</span><time id="clock">1:48</time></div>
+        <div><span data-en="Jazz">爵士</span><b>96</b></div>
+      </div>
+      <div class="progress"><input aria-label="回合" type="range" id="play" min="0" max="6" value="0"></div>
+      <div class="playNote" aria-live="polite"><small id="points"></small><h3 id="call"></h3></div>
+      <div class="calls"><button class="circle prev" id="backPlay" aria-label="上一回合"></button>
+        <button id="autoPlay" class="goldButton">播放回合</button>
+        <button class="circle next" id="nextPlay" aria-label="下一回合"></button>
+      </div>
+      <button id="courtSound" aria-pressed="true">模拟现场声 · 开</button>
+    </div>
+  </section>
+  <section id="gallery" class="chapter">
+    <div class="sectionTop"><div><p class="overline">PHOTO ARCHIVE</p><h2 data-en="Selected frames">影像档案</h2></div>
+      <div id="filters"><button data-era="all" aria-pressed="true" data-en="All">全部</button><button data-era="8" aria-pressed="false">#8</button><button data-era="24" aria-pressed="false">#24</button></div>
+    </div>
+    <div id="photos"></div>
+    <button class="textLink" id="about" data-en="Photo credits &amp; sources">摄影署名与资料来源</button>
+  </section>
+  <section class="chapter personal" id="why">
+    <div><p class="overline">ETHAN &nbsp; / &nbsp; 04:00 AM</p><h2>Why <em>824</em></h2>
+    <div class="letter">
+      <p data-en="I’m a college freshman. I play basketball. Kobe is the player I believe in. Eight and twenty-four were his numbers.">我读大一，平时打篮球。科比是我的信仰。8 和 24，是他穿过的两个号码。</p>
+      <p data-en="At four in the morning, I was still at my desk, waiting for my AI limit to reset. When it did, I went right back to work and finished this site.">做这个网站那晚，凌晨四点，我还在等 AI 额度重置。额度一回来，我就接着做，直到把它做完。</p>
+      <p data-en="That’s where the Mamba Mentality clicked for me. At my desk, off the court.">那天，我在球场之外懂了曼巴精神。</p>
+    </div></div>
+    <small data-en="2026 · PROJECT 824 · AI illustration">2026 · PROJECT 824 · AI 球馆插图</small>
+  </section>
+  <section class="chapter pledge" id="pledge">
+    <div><p class="overline">MAMBA MENTALITY</p><h2 data-en="What will you show up for?">明天，你会坚持什么？</h2></div>
+    <form><input id="goal" required maxlength="64" placeholder="我会坚持……" aria-label="你的目标"><button class="goldButton" data-en="Create wallpaper">制作手机壁纸</button></form>
+  </section>
+</main>
+<footer><div>PROJECT <b>824</b> &nbsp; / &nbsp; By Ethan</div><span>Kobe Bryant &nbsp; 1978 — 2020</span><a href="#home" data-en="Back to top">回到顶部</a></footer>
+<dialog id="modal"><button id="close" class="close" aria-label="关闭"></button><div id="content"></div></dialog>
+</body>
+</html>
